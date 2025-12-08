@@ -6,6 +6,7 @@ export const refs = {
   searchBtn: document.querySelector('button[type="submit"]'),
   galleryList: document.querySelector('.gallery'),
   loader: document.querySelector('.loader'),
+  loadMoreBtn: document.querySelector('.load-more'),
 };
 
 export const lightbox = new SimpleLightbox('.gallery a', {
@@ -34,7 +35,7 @@ export function createGallery(images) {
     })
     .join('');
 
-  refs.galleryList.innerHTML = markup;
+  refs.galleryList.insertAdjacentHTML('beforeend', markup);
   lightbox.refresh();
 }
 
@@ -48,4 +49,11 @@ export function showLoader() {
 
 export function hideLoader() {
   refs.loader.classList.remove('is-visible');
+}
+
+export function showLoadMoreButton() {
+  refs.loadMoreBtn.classList.add('is-visible');
+}
+export function hideLoadMoreButton() {
+  refs.loadMoreBtn.classList.remove('is-visible');
 }

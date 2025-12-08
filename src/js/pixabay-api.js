@@ -8,11 +8,16 @@ const server = axios.create({
     image_type: 'photo',
     orientation: 'horizontal',
     safesearch: 'true',
+    per_page: '15',
   },
 });
 
-export function getImagesByQuery(query) {
-  return server
-    .get('/', { params: { q: query } })
-    .then(response => response.data.hits);
+export async function getImagesByQuery(query, page) {
+  const response = await server.get('/', {
+    params: {
+      q: query,
+      page: page,
+    },
+  });
+  return response.data;
 }

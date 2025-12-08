@@ -81,6 +81,7 @@ img {
   flex: calc((100% - 48px) / 3);
   flex-direction: column;
   justify-content: center;
+  max-width: 360px;
   transition: transform 0.2s ease-in-out;
   box-shadow: 0 2px 1px 0 rgba(46, 47, 66, 0.08),
     0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 1px 6px 0 rgba(46, 47, 66, 0.08);
@@ -110,4 +111,22 @@ img {
 
 .loader.is-visible {
   display: flex;
+}
+.load-more {
+  display: none;
+}
+
+.load-more.is-visible {
+  display: block;
+  border-radius: 8px;
+  border: none;
+  width: 125px;
+  height: 40px;
+  background-color: #4e75ff;
+  color: #fff;
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 16px;
+  margin: 32px auto 0;
 }
